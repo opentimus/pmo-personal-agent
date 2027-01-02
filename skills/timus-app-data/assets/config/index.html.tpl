@@ -23,7 +23,8 @@ __STYLE_CSS__</style>
     </div>
     <nav class="tabs" id="tabs" role="tablist">
       <button type="button" class="tab active" data-tab="init" role="tab" aria-selected="true">Settings</button>
-      __TAB_METADATA____TAB_DATABASE__
+      <button type="button" class="tab" data-tab="metadata" role="tab" aria-selected="false">Metadata</button>
+      <button type="button" class="tab" data-tab="database" role="tab" aria-selected="false">Database</button>
       <button type="button" class="tab" data-tab="members" role="tab" aria-selected="false">Members</button>
     </nav>
     <div class="banner hidden" id="readonlyBar">This page is a read-only preview; open it with <code>python3 -S runtime/open.py config</code> locally to save.</div>
@@ -118,7 +119,59 @@ __STYLE_CSS__</style>
 
     </section>
 
-    __PANEL_METADATA____PANEL_DATABASE__
+    <section id="panel-metadata" class="panel hidden">
+      <nav class="subtabs" id="metaSubtabs" role="tablist">
+        <button type="button" class="subtab active" data-subtab="schema" role="tab" aria-selected="true">Schema</button>
+        <button type="button" class="subtab" data-subtab="relations" role="tab" aria-selected="false">Field relations</button>
+      </nav>
+      <div id="metaSchema" class="table-layout">
+        <aside class="table-side">
+          <div class="group-head"><h2>Data tables</h2></div>
+          <input id="tableSearch" class="search" type="search" placeholder="Search table name" aria-label="Search tables">
+          <div id="tableList" class="table-list"></div>
+        </aside>
+        <section class="table-detail" id="tableDetail"></section>
+      </div>
+      <div id="metaRelations" class="relations-panel hidden">
+        <form id="relationForm" class="relation-form hidden">
+          <label for="relField">Source field<select id="relField"></select></label>
+          <label for="relTable">Target table<select id="relTable"></select></label>
+          <label for="relTarget">Target field<select id="relTarget"></select></label>
+          <label for="relLocal">Local key<select id="relLocal"></select></label>
+          <label for="relKey">Target key<select id="relKey"></select></label>
+          <div class="relation-form-actions">
+            <button type="button" id="relCancel">Cancel</button>
+            <button type="submit" class="primary" id="relSubmit">Save relation</button>
+          </div>
+        </form>
+        <div class="relation-toolbar">
+          <label for="relFocus">Focus table<select id="relFocus"></select></label>
+          <label class="rel-check"><input type="checkbox" id="relShowAll"> Show all fields</label>
+        </div>
+        <div id="relationCanvas" class="relation-canvas">
+          <div id="relationInner" class="relation-inner">
+            <svg id="relationLines" class="relation-lines" aria-hidden="true"></svg>
+            <div id="relationCards" class="relation-cards"></div>
+          </div>
+        </div>
+        <div id="relationTip" class="relation-tip hidden" role="tooltip"></div>
+      </div>
+    </section>
+
+    <section id="panel-database" class="panel hidden">
+      <div class="table-layout db-layout">
+        <aside class="table-side">
+          <div class="group-head"><h2>Data tables</h2></div>
+          <div id="dbTableList" class="table-list"></div>
+        </aside>
+        <section class="table-detail db-detail">
+          <div class="detail-head" id="dbDetailHead"></div>
+          <div id="dbRowsWrap" class="db-rows-wrap"></div>
+          <div id="dbPager" class="db-pager"></div>
+        </section>
+      </div>
+    </section>
+
 
     <section id="panel-members" class="panel hidden">
       <div class="settings-group members-group">

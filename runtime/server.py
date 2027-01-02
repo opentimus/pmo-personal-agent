@@ -283,8 +283,6 @@ class Handler(BaseHTTPRequestHandler):
             except (config_page.PackError, config_page.RemoteError, OSError) as error:
                 return self.reply(400, {"errorMessage": str(error)})
         if page.view == "config" and suffix == "config/db/tables":
-            if "database" not in config_page.capabilities():
-                return self.reply(404, {"errorMessage": "not found"})
             try:
                 return self.reply(200, config_page.database_tables())
             except (data_backend.BackendError, config_page.PackError, ValueError) as error:
@@ -292,8 +290,6 @@ class Handler(BaseHTTPRequestHandler):
             except OSError:
                 return self.reply(500, {"errorMessage": "failed to read the local SQLite database"})
         if page.view == "config" and suffix == "config/db/rows":
-            if "database" not in config_page.capabilities():
-                return self.reply(404, {"errorMessage": "not found"})
             query = parse_qs(parts.query)
 
             def first(name, default=""):

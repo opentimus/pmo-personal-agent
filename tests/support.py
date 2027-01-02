@@ -52,12 +52,8 @@ def requires(name: str):
 
 
 def has_capability(name: str) -> bool:
-    """False when the build does not offer the view, e.g. the database browser in a public tree."""
-    try:
-        from ext import capabilities
-        return name in capabilities()
-    except ImportError:
-        return False
+    """Every build ships every view (metadata editor, database browser); kept for older tests."""
+    return name in ("settings", "members", "metadata", "database")
 
 
 def requires_capability(name: str):

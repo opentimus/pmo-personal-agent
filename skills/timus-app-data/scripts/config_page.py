@@ -79,40 +79,15 @@ def state(path: Path | None = None) -> dict[str, Any]:
     }
 
 
-PANEL_MARKERS = (("__TAB_METADATA__", "tab-metadata", "metadata"),
-                 ("__TAB_DATABASE__", "tab-database", "database"),
-                 ("__PANEL_METADATA__", "panel-metadata", "metadata"),
-                 ("__PANEL_DATABASE__", "panel-database", "database"))
-
-
-def capabilities() -> frozenset:
-    """Which views this build may show; the public tree ships settings and members only."""
-    try:
-        from ext import capabilities as resolve
-        return resolve()
-    except ImportError:
-        return frozenset({"settings", "members"})
-
-
 def render(data: dict[str, Any]) -> str:
-    shown = capabilities()
     payload = {
         "title": TITLE,
         "config": data["config"],
         "version": data["version"],
         "file": data.get("file") or display_path(),
         "remote": data.get("remote") or remote_state(),
-        "capabilities": sorted(shown),
     }
-    html = render_html(payload, str(TEMPLATE))
-    try:
-        from ext import asset
-    except ImportError:
-        def asset(name: str) -> str:
-            return ""
-    for marker, name, needed in PANEL_MARKERS:
-        html = html.replace(marker, asset(name) if needed in shown else "")
-    return html
+    return render_html(payload, str(TEMPLATE))
 
 
 def save(config: Any, version: Any, path: Path | None = None) -> dict[str, Any]:

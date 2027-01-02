@@ -5,14 +5,16 @@
 Priority, highest first:
 
   $CARLY_EXT                      an explicit overlay directory
-  private/ext                     the overlay kept in this checkout, never published
+  private/ext                     an overlay kept in this checkout, if one exists
   ~/.carly/ext                    the conventional overlay location
   skills/timus-app-data/scripts   the pipeline shipped in this checkout
   runtime/fallback                offline stand-ins, reached only when a module is absent
 
-A commercial build drops the modules it keeps private into an overlay directory and they
-shadow the ones here without this tree being touched. When no overlay exists the fallback
-keeps a plain checkout runnable with the cloud features switched off.
+Every build ships the whole pipeline: sync, the metadata schema editor and the database
+browser are part of this tree, so a plain checkout and an overlay install behave the same.
+An overlay directory still shadows the shipped modules (site fixes, experiments) without
+this tree being touched; when a module is absent everywhere, the fallback keeps the
+checkout runnable with the cloud features switched off.
 """
 from __future__ import annotations
 
@@ -58,21 +60,3 @@ def activate() -> list[Path]:
             sys.path.remove(entry)
         sys.path.insert(0, entry)
     return paths
-
-
-def capabilities() -> frozenset:
-    """What this build may show: the overlay declares its own list, a plain checkout gets the demo set."""
-    try:
-        import capabilities as declared
-        return frozenset(getattr(declared, "CAPABILITIES", ()))
-    except ImportError:
-        return frozenset({"settings", "members"})
-
-
-def asset(name: str) -> str:
-    """A page fragment shipped by the overlay (panels/<name>.html); empty when the build has none."""
-    for folder in overlays():
-        path = folder / "panels" / (name + ".html")
-        if path.is_file():
-            return path.read_text(encoding="utf-8")
-    return ""

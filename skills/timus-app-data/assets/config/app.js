@@ -213,9 +213,6 @@ function recoverExpiredSession(err){
   setTimeout(() => { window.location.replace("/go?route=config"); }, 600);
   return true;
 }
-function hasCap(name){
-  return (STATE.capabilities || ["settings", "members"]).includes(name);
-}
 function togglePanel(id, on){
   const el = $(id);
   if(el) el.classList.toggle("hidden", !on);
@@ -235,7 +232,7 @@ function setTab(tab){
   closeMemberPop();
   if(tokenVisible) hideToken();
   renderHeader();
-  if(tab === "database" && hasCap("database")) loadDatabase();
+  if(tab === "database") loadDatabase();
 }
 function showMetadataSubtab(){
   document.querySelectorAll(".subtab").forEach(btn => {
@@ -466,11 +463,9 @@ function renderAll(){
   renderInit();
   renderRemote();
   renderMembers();
-  if(hasCap("metadata")){
-    renderTableList();
-    renderTableDetail();
-    renderRelations();
-  }
+  renderTableList();
+  renderTableDetail();
+  renderRelations();
   setTab(activeTab);
 }
 function tableKeys(app){
